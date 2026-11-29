@@ -212,6 +212,25 @@ section.reveal.vis{opacity:1;transform:none}
 .prov{grid-template-columns:1fr 1fr}
 section{padding:90px 4vw 40px}
 }
+
+/* v7a: hero video, join section, floating pill */
+header .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+header .hvm{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(7,19,31,.55),rgba(7,19,31,.45) 45%,rgba(7,19,31,.85))}
+header>*:not(.hv):not(.hvm){position:relative;z-index:1}
+header #confetti{position:absolute}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:26px auto}
+.perk{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);font-weight:500}
+.perk b{font-size:1.5rem}
+@media(min-width:860px){.perks{grid-template-columns:repeat(4,1fr);max-width:1000px}.perk{flex-direction:column;text-align:center}}
+#join .cta-row{margin-top:8px}
+body{padding-bottom:96px}
+#pill{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(94vw,640px);z-index:80;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:linear-gradient(110deg,rgba(255,255,255,.16),rgba(255,255,255,.34) 35%,rgba(255,255,255,.12) 55%,rgba(60,90,120,.4));background-size:220% 100%;animation:shim 6s linear infinite;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+@keyframes shim{0%{background-position:0 0}100%{background-position:220% 0}}
+#pill .pl{width:54px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;flex:none}
+#pill .pl img{width:34px;height:34px;object-fit:contain}
+#pill .ps{flex:1}
+#pill .pj{padding:14px 28px;border-radius:999px;background:#ff6b4a;color:#fff;font-weight:700;font-size:1rem;white-space:nowrap;box-shadow:0 8px 22px rgba(255,107,74,.45);transition:.25s}
+#pill .pj:hover{transform:translateY(-2px) scale(1.03);background:#ff7a5c}
 </style></head>
 <body>
 <div id="bg"></div><div id="bg2"></div><div id="bgm"></div>
@@ -222,27 +241,21 @@ section{padding:90px 4vw 40px}
 
 <nav>
 <span class="brand"><img id="navlogo" alt="K">KING'S UNITED</span><span class="sp"></span>
-<a class="lnk" href="#who">The Vibe</a><a class="lnk" href="#day">Daytime</a><a class="lnk" href="#night">Nights</a><a class="lnk" href="#kids">Kids</a><a class="lnk" href="#events">Events</a><a class="lnk" href="#season">Seasonal</a><a class="lnk" href="#shows">Shows</a><a class="lnk" href="#team">Team</a><a class="lnk cta" href="#contact">Contact</a>
+<a class="lnk" href="#top">Live reels</a><a class="lnk" href="#day">Programmes</a><a class="lnk" href="#who">For hotels</a><a class="lnk" href="#team">For animators</a><a class="lnk" href="#contact">Contact</a><a class="lnk cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdmOUW7Bw2Mvs6bi8z75egwoveJuFzqaELgXwJ0FhXDpu_avA/viewform" target="_blank" rel="noopener">Join the team</a>
 </nav>
 
 <header id="top">
+<video id="hv" class="hv" autoplay muted loop playsinline preload="metadata" poster="img/7-hero-poster.jpg?v=7a"><source src="img/6-hero.mp4?v=7a" type="video/mp4"></video><div class="hvm"></div>
 <div id="confetti"></div>
 <img class="logo" id="herologo" alt="King's United Entertainment Company">
 <div class="eyebrow">HOTEL ENTERTAINMENT &amp; GUEST EXPERIENCE · RED SEA, EGYPT</div>
 <h1><span class="grad-text">We Bring</span><br>The <span class="rot" id="rot">Party</span></h1>
 <p class="sub">Curated daytime experiences, spectacular nights, kids club magic and signature weekly events. King's United turns every stay into the holiday your guests talk about long after check-out.</p>
-<div class="cta-row"><a class="btn solid" href="#who">Feel The Vibe ↓</a><a class="btn ghost" href="tel:+201156080116">📞 +201156080116</a></div>
+<div class="cta-row"><a class="btn solid" href="#day">See the programmes ↓</a><a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSdmOUW7Bw2Mvs6bi8z75egwoveJuFzqaELgXwJ0FhXDpu_avA/viewform" target="_blank" rel="noopener">Join the team</a><a class="btn ghost" href="tel:+201156080116">📞 +201156080116</a></div>
 <div class="cue">⌄</div>
 </header>
 
 <div class="marq"><div class="track" id="marq"></div></div>
-
-<section id="who" class="reveal">
-<div class="eyebrow">WHO WE ARE</div>
-<h2>Built On One <span class="grad-text">Conviction</span></h2>
-<p class="lead">A guest's most treasured holiday memories are designed, not left to chance. As a dedicated hotel entertainment and animation company for the Red Sea region, we bring genuine energy, imagination and warmth into every hour of a guest's stay. Every activity, show and celebration is shaped around each hotel's identity and the guests who choose it, never a template borrowed from somewhere else.</p>
-<div class="carwrap"><div class="car" id="whogrid"></div><button class="carbtn l" data-car="whogrid" aria-label="Previous">‹</button><button class="carbtn r" data-car="whogrid" aria-label="Next">›</button></div>
-</section>
 
 <section id="day" class="reveal">
 <div class="eyebrow">DAYTIME PROGRAM</div>
@@ -251,7 +264,6 @@ section{padding:90px 4vw 40px}
 <div class="tabs" id="dtabs"></div>
 <div id="dpanels"></div>
 </section>
-
 <section id="night" class="reveal">
 <div class="eyebrow">EVENING PROGRAM</div>
 <h2>Spectacular Nights, <span class="grad-text">By Design</span></h2>
@@ -259,7 +271,19 @@ section{padding:90px 4vw 40px}
 <div class="tabs" id="ntabs"></div>
 <div id="npanels"></div>
 </section>
-
+<section id="kids" class="reveal">
+<div class="eyebrow">KIDS PROGRAM</div>
+<h2>Where Play Meets <span class="grad-text">Discovery</span></h2>
+<p class="lead">A dedicated program where young guests play, create and make friends, giving parents genuine time to relax.</p>
+<div class="carwrap"><div class="car" id="kidlist"></div><button class="carbtn l" data-car="kidlist" aria-label="Previous">‹</button><button class="carbtn r" data-car="kidlist" aria-label="Next">›</button></div>
+<div class="panel act" style="display:grid;margin-top:16px" id="kidpanel"><div class="pim"><img id="kidimg" alt=""></div><div class="pinfo" id="kidinfo"><h3>Pick an activity</h3></div></div>
+</section>
+<section id="shows" class="reveal">
+<div class="eyebrow">WEEKLY SHOW CALENDAR</div>
+<h2>A Different <span class="grad-text">Spectacle</span>, Every Night</h2>
+<p class="lead">A professional, energetic and genuinely diverse show offering, staged across the week and scaled to each hotel's needs. Tap any show for details.</p>
+<div class="carwrap"><div class="car" id="freqgrid"></div><button class="carbtn l" data-car="freqgrid" aria-label="Previous">‹</button><button class="carbtn r" data-car="freqgrid" aria-label="Next">›</button></div>
+</section>
 <section id="events" class="reveal">
 <div class="eyebrow">SIGNATURE EVENTS</div>
 <h2>The Centerpiece Of <span class="grad-text">Every Week</span></h2>
@@ -268,37 +292,18 @@ section{padding:90px 4vw 40px}
 <div id="evview"><div class="pim"><img id="evimg" alt=""></div><div class="pinfo"><h3 id="evname"></h3><p id="evdesc"></p><p id="evnote"></p></div></div>
 <p class="hint">Styling and décor scaled to fit each hotel's agreement.</p>
 </section>
-
 <section id="season" class="reveal">
 <div class="eyebrow">SEASONAL CALENDAR</div>
 <h2>All Year Round, <span class="grad-text">A Reason To Celebrate</span></h2>
 <p class="lead">Beyond the weekly program, we produce full seasonal celebrations, each with its own theme, décor and show design. Tap any celebration for details.</p>
 <div class="carwrap"><div class="car" id="seagrid"></div><button class="carbtn l" data-car="seagrid" aria-label="Previous">‹</button><button class="carbtn r" data-car="seagrid" aria-label="Next">›</button></div>
 </section>
-
-<section id="kids" class="reveal">
-<div class="eyebrow">KIDS PROGRAM</div>
-<h2>Where Play Meets <span class="grad-text">Discovery</span></h2>
-<p class="lead">A dedicated program where young guests play, create and make friends, giving parents genuine time to relax.</p>
-<div class="carwrap"><div class="car" id="kidlist"></div><button class="carbtn l" data-car="kidlist" aria-label="Previous">‹</button><button class="carbtn r" data-car="kidlist" aria-label="Next">›</button></div>
-<div class="panel act" style="display:grid;margin-top:16px" id="kidpanel"><div class="pim"><img id="kidimg" alt=""></div><div class="pinfo" id="kidinfo"><h3>Pick an activity</h3></div></div>
+<section id="who" class="reveal">
+<div class="eyebrow">WHO WE ARE</div>
+<h2>Built On One <span class="grad-text">Conviction</span></h2>
+<p class="lead">A guest's most treasured holiday memories are designed, not left to chance. As a dedicated hotel entertainment and animation company for the Red Sea region, we bring genuine energy, imagination and warmth into every hour of a guest's stay. Every activity, show and celebration is shaped around each hotel's identity and the guests who choose it, never a template borrowed from somewhere else.</p>
+<div class="carwrap"><div class="car" id="whogrid"></div><button class="carbtn l" data-car="whogrid" aria-label="Previous">‹</button><button class="carbtn r" data-car="whogrid" aria-label="Next">›</button></div>
 </section>
-
-<section id="shows" class="reveal">
-<div class="eyebrow">WEEKLY SHOW CALENDAR</div>
-<h2>A Different <span class="grad-text">Spectacle</span>, Every Night</h2>
-<p class="lead">A professional, energetic and genuinely diverse show offering, staged across the week and scaled to each hotel's needs. Tap any show for details.</p>
-<div class="carwrap"><div class="car" id="freqgrid"></div><button class="carbtn l" data-car="freqgrid" aria-label="Previous">‹</button><button class="carbtn r" data-car="freqgrid" aria-label="Next">›</button></div>
-</section>
-
-<section id="team" class="reveal">
-<div class="eyebrow">OUR TEAM</div>
-<h2>The Crew Behind <span class="grad-text">The Magic</span></h2>
-<p class="lead">Guests arrive speaking many languages and carrying many expectations. We build every entertainment team with that reality in mind: entertainers, coordinators and hosts who make an international guest base feel personally welcomed. Team size and language mix are shaped around each hotel's guest profile, season and scale, never a fixed roster.</p>
-<div class="chips"><span class="chip">🎯 Matched to your market</span><span class="chip">✈️ Recruited internationally</span><span class="chip">💬 Fluent hospitality</span></div>
-<div class="carwrap"><div class="car" id="teamcards"></div><button class="carbtn l" data-car="teamcards" aria-label="Previous">‹</button><button class="carbtn r" data-car="teamcards" aria-label="Next">›</button></div>
-</section>
-
 <section id="why" class="reveal">
 <div class="eyebrow">THE KING'S UNITED WAY</div>
 <h2>What Makes Us <span class="grad-text">Different</span></h2>
@@ -306,7 +311,6 @@ section{padding:90px 4vw 40px}
 <div class="carwrap"><div class="car" id="swgrid"></div><button class="carbtn l" data-car="swgrid" aria-label="Previous">‹</button><button class="carbtn r" data-car="swgrid" aria-label="Next">›</button></div>
 <div class="carwrap"><div class="car" id="pillargrid"></div><button class="carbtn l" data-car="pillargrid" aria-label="Previous">‹</button><button class="carbtn r" data-car="pillargrid" aria-label="Next">›</button></div>
 </section>
-
 <section id="provide" class="reveal">
 <div class="eyebrow">WHAT HOTELS GET</div>
 <h2>The Outcomes &amp; <span class="grad-text">The Foundation</span></h2>
@@ -326,7 +330,21 @@ section{padding:90px 4vw 40px}
 <li>Festival &amp; themed celebration design</li></ul></div>
 </div>
 </section>
-
+<section id="team" class="reveal">
+<div class="eyebrow">OUR TEAM</div>
+<h2>The Crew Behind <span class="grad-text">The Magic</span></h2>
+<p class="lead">Guests arrive speaking many languages and carrying many expectations. We build every entertainment team with that reality in mind: entertainers, coordinators and hosts who make an international guest base feel personally welcomed. Team size and language mix are shaped around each hotel's guest profile, season and scale, never a fixed roster.</p>
+<div class="chips"><span class="chip">🎯 Matched to your market</span><span class="chip">✈️ Recruited internationally</span><span class="chip">💬 Fluent hospitality</span></div>
+<div class="carwrap"><div class="car" id="teamcards"></div><button class="carbtn l" data-car="teamcards" aria-label="Previous">‹</button><button class="carbtn r" data-car="teamcards" aria-label="Next">›</button></div>
+</section>
+<section id="join" class="reveal">
+<div class="eyebrow">FOR ANIMATORS</div>
+<h2>Work Where The World <span class="grad-text">Goes On Holiday</span></h2>
+<p class="lead">King's United is always meeting people who light up a room. Dancers, singers, kids club hosts, DJs, acrobats and animators: tell us who you are and when you can start.</p>
+<div class="perks"><div class="perk"><b>🏖️</b><span>Resort life on the Red Sea</span></div><div class="perk"><b>👕</b><span>Team uniform and costumes provided</span></div><div class="perk"><b>🌍</b><span>An international team</span></div><div class="perk"><b>📅</b><span>Tell us your available dates</span></div></div>
+<div class="cta-row"><a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLSdmOUW7Bw2Mvs6bi8z75egwoveJuFzqaELgXwJ0FhXDpu_avA/viewform" target="_blank" rel="noopener">Apply on our form →</a></div>
+<p class="note" style="text-align:center;margin-top:12px">Takes about three minutes. Name, contact, position, languages, experience and the date you can start.</p>
+</section>
 <section id="contact" class="reveal">
 <div class="eyebrow">GET IN TOUCH</div>
 <h2>Let's Make Your Season <span class="grad-text">Unforgettable</span></h2>
@@ -334,7 +352,6 @@ section{padding:90px 4vw 40px}
 <a class="big grad-text" href="tel:+201156080116">+201156080116</a>
 <p class="note">King's United Entertainment Company · Red Sea, Egypt</p>
 </section>
-
 <footer>King's United Entertainment Company · Hotel Entertainment &amp; Guest Experience · Red Sea, Egypt</footer>
 
 <div id="dv"><div id="dvc"><img id="dvi" alt=""><div id="dvb"><h3 id="dvt"></h3><div id="dvd"></div><button id="dvx">Close</button></div></div></div>
@@ -473,4 +490,6 @@ $$('.carbtn').forEach(b=>b.onclick=()=>{const car=document.getElementById(b.data
 $$('.reveal').forEach(sec=>sec.querySelectorAll('.car,.prov>*,.chips>*').forEach((e,i)=>{e.classList.add('st');if(i%2)e.classList.add('alt');e.style.setProperty('--i',i%12)}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
 $$('.reveal').forEach(s=>io.observe(s));
-</script></body></html>
+</script><div id="pill"><span class="pl"><img id="pilllogo" alt="King's United"></span><span class="ps"></span><a class="pj" href="https://docs.google.com/forms/d/e/1FAIpQLSdmOUW7Bw2Mvs6bi8z75egwoveJuFzqaELgXwJ0FhXDpu_avA/viewform" target="_blank" rel="noopener">Join the team</a></div>
+<script>document.getElementById('pilllogo').src='img/logo-mark.webp?v=6g'</script>
+</body></html>
